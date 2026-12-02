@@ -1,18 +1,33 @@
-from backend.agents.classifier import analyze_comment 
-comment = """
-I ordered this product five days ago.
-It still hasn't arrived and customer support
-is not responding.
-"""
+from backend.agents.workflow import feedback_agent
 
-result = analyze_comment(comment)
+while True:
+    comment = input("Enter a customer comment: ")
+    source = input("Enter the source : ")
 
+    customer_comment = {
+        "comment_id": "REV-001",
+        "customer_name": "Rahul",
+        "comment": comment,
+        "source": source,
 
-print("\nCUSTOMER FEEDBACK ANALYSIS")
-print("--------------------------")
+        "analysis": None,
+        "ai_response": "",
+        "status": ""
+    }
 
-print("Sentiment:", result.sentiment)
-print("Category:", result.category)
-print("Priority:", result.priority)
-print("Confidence:", result.confidence)
-print("Summary:", result.summary)
+    result = feedback_agent.invoke(customer_comment)
+
+    print("\nCUSTOMER FEEDBACK AGENT")
+    print("=" * 40)
+
+    print("Customer:", result["customer_name"])
+    print("Comment:", result["comment"])
+
+    print("\nAI ANALYSIS")
+    print(result["analysis"].model_dump())
+
+    print("\nGENERATED RESPONSE")
+    print(result["ai_response"])
+
+    print("\nWORKFLOW STATUS")
+    print(result["status"])

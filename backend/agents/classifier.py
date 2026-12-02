@@ -3,7 +3,8 @@ import os
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 
-from agents.schemas import CommentAnalysis
+
+from backend.agents.schemas import CommentAnalysis
 
 load_dotenv()
 
@@ -12,7 +13,11 @@ model = ChatGoogleGenerativeAI(
     temperature=0,
 )
 
-structured_output = model.with_structured_output(CommentAnalysis)
+# Tell Gemini to return structured data
+structured_model = model.with_structured_output(
+    CommentAnalysis
+)
+
 
 def analyze_comment(comment: str) -> CommentAnalysis:
 
